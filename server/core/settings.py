@@ -18,6 +18,8 @@ SECRET_KEY = env('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = 'RENDER' not in os.environ
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS')
 
@@ -56,16 +58,6 @@ THIRD_PARTY_APPS = [
 
 INSTALLED_APPS = DJANGO_APPS + PROJECT_APPS + THIRD_PARTY_APPS
 
-CKEDITOR_CONFIGS = {
-    'default': {
-        'toolbar': 'full',
-        'autoParagraph': False,
-        'justify': 'center'
-    },
-}
-CKEDITOR_UPLOAD_PATH = "media/upload/"
-CKEDITOR_BASEPATH = "/static/ckeditor/ckeditor/"
-
 AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend',
     'allauth.account.auth_backends.AuthenticationBackend',
@@ -99,7 +91,7 @@ ROOT_URLCONF = 'core.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [os.path.join(BASE_DIR, 'static-dpw')],
+        'DIRS': [BASE_DIR / 'static-dpw' / 'generated'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -173,6 +165,7 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'static_root')
 STATIC_URL = '/static/'
 
 STATICFILES_DIRS = [
+    BASE_DIR / 'static-dpw' / 'generated' / 'static',
     os.path.join(BASE_DIR, 'static-dpw/static')
 ]
 
@@ -195,7 +188,10 @@ if not DEBUG:
 
     PUBLIC_MEDIA_LOCATION = 'static-dpw/media/'
     MEDIA_URL = f'{PROTOCOL}{AWS_S3_CUSTOM_DOMAIN}/{PUBLIC_MEDIA_LOCATION}'
-    DEFAULT_FILE_STORAGE = 'core.storage_backends.MediaStorage'
+    STORAGES = {
+        'default': {'BACKEND': 'core.storage_backends.MediaStorage'},
+        'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+    }
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field

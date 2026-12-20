@@ -1,16 +1,12 @@
-#!//bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
 
-# exit on error
-set -o errexit
+npm --prefix ../client ci --include=dev --ignore-scripts --no-audit
+npm --prefix ../client run build
+npm --prefix ../client test
 
-pip install --upgrade pip
-
-pip install -r requirements.txt
-
+python -m pip install -r requirements.txt
+python -m pip check
+python manage.py check
 python manage.py collectstatic --no-input
-
-# python manage.py makemigrations
-
-# python manage.py migrate
-
-# python build.py

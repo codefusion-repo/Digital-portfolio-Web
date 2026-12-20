@@ -16,7 +16,6 @@ from rest_framework.parsers import MultiPartParser, FormParser
 
 from django.http import JsonResponse, HttpResponse, HttpResponseBadRequest
 from django.views.decorators.csrf import csrf_exempt
-from ckeditor_uploader.views import upload as ckeditor_upload
 import json
 from django.core.files.storage import FileSystemStorage
 import humanize
