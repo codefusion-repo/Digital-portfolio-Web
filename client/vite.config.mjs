@@ -20,6 +20,7 @@ export default defineConfig(({ mode }) => {
       outDir: "../server/static-dpw/generated",
       emptyOutDir: true,
       assetsDir: "static",
+      license: { fileName: "static/third-party-licenses.txt" },
     },
   };
 });
