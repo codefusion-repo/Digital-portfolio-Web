@@ -1,5 +1,5 @@
 # Dockerfile para el backend
-FROM python:3.6
+FROM python:3.12-slim
 
 ENV PYTHONUNBUFFERED 1
 

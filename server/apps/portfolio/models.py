@@ -1,5 +1,4 @@
 from django.db import models
-from ckeditor_uploader.fields import RichTextUploadingField
 from apps.category.models import Category
 from django.utils import timezone
 from apps.user.models import UserAccount
